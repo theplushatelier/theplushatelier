@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stuffy Collection | The Plush Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #FAF7F2;
+      --blush:     #EDE0D4;
+      --rose:      #C89898;
+      --rose-dark: #A87070;
+      --sage:      #96A98E;
+      --sage-dark: #6A8A60;
+      --espresso:  #3A2A2A;
+      --muted:     #7A6A6A;
+      --white:     #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(250,247,242,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,152,152,0.18);
+      box-shadow: 0 2px 20px rgba(58,42,42,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--espresso); text-decoration: none;
+    }
+    .nav-logo span { color: var(--rose-dark); }
+
+    .hamburger {
+      display: flex; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px; z-index: 200;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--espresso); border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute; top: 100%; right: 0;
+      width: 260px;
+      background: var(--white);
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 12px 40px rgba(58,42,42,0.12);
+      padding: 1.2rem 0;
+      list-style: none;
+      border-top: 2px solid var(--rose);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a {
+      display: block; padding: 0.75rem 1.8rem;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--espresso);
+      background: var(--cream);
+      border-left-color: var(--rose);
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 9rem 5% 4rem;
+      text-align: center;
+      background: var(--blush);
+    }
+    .section-label {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--rose-dark); margin-bottom: 0.9rem; font-weight: 500;
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 300; color: var(--espresso); margin-bottom: 1rem; line-height: 1.15;
+    }
+    .page-header h1 em { font-style: italic; color: var(--rose-dark); }
+    .page-header p {
+      font-size: 1rem; color: var(--muted); max-width: 540px;
+      margin: 0 auto; font-weight: 300; line-height: 1.8;
+    }
+
+    /* COMING SOON NOTE */
+    .coming-soon-note {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      margin-top: 1.8rem;
+      background: rgba(200,152,152,0.15);
+      border: 1px solid rgba(200,152,152,0.3);
+      border-radius: 50px;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.82rem; color: var(--rose-dark); font-weight: 500;
+    }
+
+    /* COLLECTION GRID */
+    .collection-section {
+      padding: 5rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .collection-intro {
+      text-align: center; margin-bottom: 3.5rem;
+    }
+    .collection-intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 400; color: var(--espresso); margin-bottom: 0.6rem;
+    }
+    .collection-intro h2 em { font-style: italic; color: var(--rose-dark); }
+    .collection-intro p { font-size: 0.96rem; color: var(--muted); font-weight: 300; }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .stuffy-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(58,42,42,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .stuffy-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(58,42,42,0.12); }
+
+    .stuffy-img {
+      width: 100%; aspect-ratio: 1/1;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 0.8rem;
+      color: rgba(58,42,42,0.3); font-size: 0.82rem;
+      font-weight: 400; letter-spacing: 0.05em;
+    }
+    .stuffy-img-icon { font-size: 3rem; opacity: 0.4; }
+
+    .stuffy-info {
+      padding: 1.2rem 1.4rem;
+    }
+    .stuffy-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 500; color: var(--espresso); margin-bottom: 0.2rem;
+    }
+    .stuffy-desc { font-size: 0.85rem; color: var(--muted); font-weight: 300; }
+
+    /* CTA STRIP */
+    .collection-cta {
+      background: var(--espresso);
+      padding: 4rem 5%;
+      text-align: center;
+    }
+    .collection-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300; color: var(--white); margin-bottom: 0.8rem;
+    }
+    .collection-cta h2 em { font-style: italic; color: var(--rose); }
+    .collection-cta p { color: rgba(255,255,255,0.6); font-size: 0.96rem; margin-bottom: 2rem; font-weight: 300; }
+    .btn-primary {
+      background: var(--rose); color: var(--white);
+      padding: 0.9rem 2.4rem; border-radius: 50px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.06em; transition: background 0.25s, transform 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--espresso); color: rgba(255,255,255,0.55);
+      padding: 2.5rem 5%; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--white);
+      margin-bottom: 0.4rem; letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: var(--rose); }
+    footer p { font-size: 0.84rem; margin-bottom: 0.3rem; }
+    .footer-copy {
+      margin-top: 1.5rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.76rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .collection-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="index.html"><span>The</span> Plush Atelier</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#info">How It Works</a></li>
+    <li><a href="collection.html" class="active">Stuffy Collection</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="index.html#contact">Book a Party</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="section-label">Meet Your New Best Friend</span>
+  <h1>Our Stuffy <em>Collection</em></h1>
+  <p>Browse our curated selection of plush animals, each one waiting to be stuffed, named, and loved. Don't see exactly what you're looking for? Let us know and we'll check with our vendors to see if it might be possible.</p>
+  <div class="coming-soon-note">🧸 Photos coming soon, check back shortly!</div>
+</div>
+
+<!-- COLLECTION -->
+<div class="collection-section">
+  <div class="collection-intro">
+    <h2>Available <em>Plush Animals</em></h2>
+    <p>Photos of our full collection are on their way. In the meantime, feel free to reach out with any requests!</p>
+  </div>
+
+  <div class="collection-grid">
+    <!-- Placeholder cards, replace with real photos when ready -->
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🐻</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Teddy Bear</div><div class="stuffy-desc">A classic cuddly companion</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🦄</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Unicorn</div><div class="stuffy-desc">Magical &amp; full of sparkle</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🐰</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Bunny</div><div class="stuffy-desc">Sweet, soft &amp; snuggly</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🦖</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Dinosaur</div><div class="stuffy-desc">For the little adventurer</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🐶</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Puppy</div><div class="stuffy-desc">Everyone's best friend</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🐱</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Kitten</div><div class="stuffy-desc">Soft, cute &amp; purr-fect</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🦊</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Fox</div><div class="stuffy-desc">Clever &amp; full of charm</div></div>
+    </div>
+    <div class="stuffy-card">
+      <div class="stuffy-img"><div class="stuffy-img-icon">🐼</div>Photo coming soon</div>
+      <div class="stuffy-info"><div class="stuffy-name">Panda</div><div class="stuffy-desc">Gentle &amp; irresistibly cute</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="collection-cta">
+  <h2>Don't See What You're <em>Looking For?</em></h2>
+  <p>Don't see what you're looking for? Reach out and we'll check with our vendors to see if it's possible!</p>
+  <a href="index.html#contact" class="btn-primary">Send an Inquiry ✦</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>The</span> Plush Atelier</div>
+  <p>Mobile Plush-Making Parties · Jupiter, Florida</p>
+  <p>inquire@theplushatelier.com · <a href="https://www.instagram.com/the_plush_atelier" target="_blank" style="color:inherit;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#C89898'" onmouseout="this.style.color=''"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:4px;margin-bottom:2px;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@the_plush_atelier ↗</a></p>
+  <div class="footer-copy">© 2025 The Plush Atelier. All rights reserved. Made with ♡</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('navLinks');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>

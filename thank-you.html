@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thank You | The Plush Atelier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:     #FAF7F2;
+      --blush:     #EDE0D4;
+      --rose:      #C89898;
+      --rose-dark: #A87070;
+      --sage:      #96A98E;
+      --sage-dark: #6A8A60;
+      --espresso:  #3A2A2A;
+      --muted:     #7A6A6A;
+      --white:     #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(250,247,242,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,152,152,0.18);
+      box-shadow: 0 2px 20px rgba(58,42,42,0.06);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 500;
+      letter-spacing: 0.04em; color: var(--espresso); text-decoration: none;
+    }
+    .nav-logo span { color: var(--rose-dark); }
+
+    .hamburger {
+      display: flex; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px; z-index: 200;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--espresso); border-radius: 2px; transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-links {
+      display: none; flex-direction: column;
+      position: absolute; top: 100%; right: 0;
+      width: 260px; background: var(--white);
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 12px 40px rgba(58,42,42,0.12);
+      padding: 1.2rem 0; list-style: none;
+      border-top: 2px solid var(--rose);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a {
+      display: block; padding: 0.75rem 1.8rem;
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--espresso); background: var(--cream); border-left-color: var(--rose);
+    }
+
+    /* THANK YOU CONTENT */
+    .thankyou {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .heart-badge {
+      width: 90px; height: 90px;
+      background: var(--rose);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 36px rgba(200,152,152,0.4);
+      animation: popIn 0.6s cubic-bezier(0.18, 1.25, 0.4, 1) both, gentlePulse 2.5s ease-in-out 0.6s infinite;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes gentlePulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .thankyou .section-label {
+      display: inline-block; font-size: 0.78rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--rose-dark); margin-bottom: 1rem; font-weight: 500;
+    }
+
+    .thankyou h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 300; color: var(--espresso); line-height: 1.1; margin-bottom: 1.4rem;
+    }
+    .thankyou h1 em { font-style: italic; color: var(--rose-dark); }
+
+    .thankyou p {
+      font-size: 1.05rem; color: var(--muted); max-width: 480px;
+      font-weight: 300; line-height: 1.85; margin-bottom: 1rem;
+    }
+
+    .response-note {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      margin: 1.5rem 0 2.5rem;
+      background: rgba(150,169,142,0.15);
+      border: 1px solid rgba(150,169,142,0.3);
+      border-radius: 50px;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.88rem; color: var(--sage-dark); font-weight: 500;
+    }
+
+    .thankyou-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+    .btn-primary {
+      background: var(--rose); color: var(--white);
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.06em; transition: background 0.25s, transform 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--espresso);
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 400;
+      letter-spacing: 0.06em; border: 1.5px solid rgba(58,42,42,0.28);
+      transition: border-color 0.25s, transform 0.2s; display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--espresso); transform: translateY(-2px); }
+
+    .insta-link {
+      margin-top: 2.5rem;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .insta-link a {
+      color: var(--rose-dark); text-decoration: none; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .insta-link a:hover { color: var(--rose); }
+
+    /* floating confetti dots */
+    .confetti-dot {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: floatDot 6s ease-in-out infinite;
+    }
+    @keyframes floatDot {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--espresso); color: rgba(255,255,255,0.55);
+      padding: 2.5rem 5%; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--white);
+      margin-bottom: 0.4rem; letter-spacing: 0.04em;
+    }
+    .footer-logo span { color: var(--rose); }
+    footer p { font-size: 0.84rem; margin-bottom: 0.3rem; }
+    .footer-copy {
+      margin-top: 1.5rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.76rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html"><span>The</span> Plush Atelier</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#info">How It Works</a></li>
+    <li><a href="collection.html">Stuffy Collection</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="index.html#packages">Packages</a></li>
+    <li><a href="index.html#contact">Book a Party</a></li>
+  </ul>
+</nav>
+
+<!-- THANK YOU -->
+<div class="thankyou">
+  <!-- decorative dots -->
+  <div class="confetti-dot" style="width:14px;height:14px;background:var(--rose);top:18%;left:12%;animation-delay:0s;"></div>
+  <div class="confetti-dot" style="width:10px;height:10px;background:var(--sage);top:25%;right:15%;animation-delay:1s;"></div>
+  <div class="confetti-dot" style="width:18px;height:18px;background:var(--blush);top:60%;left:8%;animation-delay:2s;"></div>
+  <div class="confetti-dot" style="width:12px;height:12px;background:var(--rose);bottom:20%;right:10%;animation-delay:1.5s;"></div>
+  <div class="confetti-dot" style="width:8px;height:8px;background:var(--sage);bottom:30%;left:18%;animation-delay:0.5s;"></div>
+
+  <div class="heart-badge">♥</div>
+  <span class="section-label">Inquiry Received</span>
+  <h1>Thank You!<br><em>We'll Be in Touch</em></h1>
+  <p>Your party inquiry has been sent and we couldn't be more excited to hear from you. We're already imagining all the cuddly companions waiting to be made!</p>
+  <div class="response-note">✦ We'll confirm availability within 24 hours</div>
+
+  <div class="thankyou-btns">
+    <a href="index.html" class="btn-primary">Back to Home</a>
+    <a href="collection.html" class="btn-secondary">Browse Stuffy Collection</a>
+  </div>
+
+  <div class="insta-link">
+    Follow along in the meantime →
+    <a href="https://www.instagram.com/the_plush_atelier" target="_blank">@the_plush_atelier</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>The</span> Plush Atelier</div>
+  <p>Mobile Plush-Making Parties · Jupiter, Florida</p>
+  <p>inquire@theplushatelier.com</p>
+  <div class="footer-copy">© 2025 The Plush Atelier. All rights reserved. Made with ♡</div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
